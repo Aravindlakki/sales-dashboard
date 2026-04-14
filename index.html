@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Analytics Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(to bottom right, #0f172a, #1e293b);
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            margin-bottom: 2rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+        
+        .subtitle {
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+        
+        .timestamp {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+        
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .kpi-card {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border: 1px solid #475569;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .kpi-card:hover {
+            border-color: #10b981;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
+        }
+        
+        .kpi-label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #10b981;
+        }
+        
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .chart-container {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border: 1px solid #475569;
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 350px;
+        }
+        
+        .table-container {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border: 1px solid #475569;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+        }
+        
+        .table-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #e2e8f0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: #0f172a;
+            padding: 0.75rem;
+            text-align: left;
+            color: #cbd5e1;
+            font-weight: 600;
+            border-bottom: 2px solid #475569;
+        }
+        
+        td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #334155;
+            color: #cbd5e1;
+        }
+        
+        tr:hover {
+            background: rgba(16, 185, 129, 0.05);
+        }
+        
+        .growth {
+            color: #10b981;
+            font-weight: 600;
+        }
+        
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+        }
+        
+        .live-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sales Analytics Dashboard</h1>
+            <p class="subtitle">Real-time performance metrics and insights</p>
+            <p class="timestamp">Generated: April 14, 2026 at 10:06 AM</p>
+        </header>
+        
+        <section class="kpi-grid">
+
+            <div class="kpi-card">
+                <div class="kpi-label">Total Revenue</div>
+                <div class="kpi-value">$328,000</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-label">Total Customers</div>
+                <div class="kpi-value">2,310</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-label">Avg Order Value</div>
+                <div class="kpi-value">$103.47</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-label">Growth Rate</div>
+                <div class="kpi-value">48.9%</div>
+            </div>
+
+        </section>
+        
+        <section class="charts-grid">
+            <div class="chart-container">
+                <svg width="600" height="300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="300" fill="#1e293b"/>
+        <text x="300.0" y="25" text-anchor="middle" font-size="18" fill="#e2e8f0" font-weight="bold">Monthly Revenue</text>
+        <rect x="43.888888888888886" y="95.0" width="50.0" height="165.0" fill="#10b981" rx="4"/>
+        <text x="68.88888888888889" y="285" text-anchor="middle" font-size="12" fill="#cbd5e1">January</text>
+        <text x="68.88888888888889" y="90.0" text-anchor="middle" font-size="11" fill="#10b981">$45K</text>
+        <rect x="130.55555555555557" y="69.33333333333331" width="50.0" height="190.66666666666669" fill="#10b981" rx="4"/>
+        <text x="155.55555555555557" y="285" text-anchor="middle" font-size="12" fill="#cbd5e1">February</text>
+        <text x="155.55555555555557" y="64.33333333333331" text-anchor="middle" font-size="11" fill="#10b981">$52K</text>
+        <rect x="217.22222222222223" y="84.0" width="50.0" height="176.0" fill="#10b981" rx="4"/>
+        <text x="242.22222222222223" y="285" text-anchor="middle" font-size="12" fill="#cbd5e1">March</text>
+        <text x="242.22222222222223" y="79.0" text-anchor="middle" font-size="11" fill="#10b981">$48K</text>
+        <rect x="303.8888888888889" y="36.33333333333334" width="50.0" height="223.66666666666666" fill="#10b981" rx="4"/>
+        <text x="328.8888888888889" y="285" text-anchor="middle" font-size="12" fill="#cbd5e1">April</text>
+        <text x="328.8888888888889" y="31.333333333333343" text-anchor="middle" font-size="11" fill="#10b981">$61K</text>
+        <rect x="390.5555555555556" y="58.33333333333334" width="50.0" height="201.66666666666666" fill="#10b981" rx="4"/>
+        <text x="415.5555555555556" y="285" text-anchor="middle" font-size="12" fill="#cbd5e1">May</text>
+        <text x="415.5555555555556" y="53.33333333333334" text-anchor="middle" font-size="11" fill="#10b981">$55K</text>
+        <rect x="477.22222222222223" y="14.333333333333314" width="50.0" height="245.66666666666669" fill="#10b981" rx="4"/>
+        <text x="502.22222222222223" y="285" text-anchor="middle" font-size="12" fill="#cbd5e1">June</text>
+        <text x="502.22222222222223" y="9.333333333333314" text-anchor="middle" font-size="11" fill="#10b981">$67K</text></svg>
+            </div>
+            <div class="chart-container">
+                <svg width="400" height="320" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="320" fill="#1e293b"/>
+        <text x="200" y="25" text-anchor="middle" font-size="18" fill="#e2e8f0" font-weight="bold">Revenue by Product</text><path d="M 150 150 L 150.0 30.0 A 120 120 0 0 1 239.10390471236087 230.37719928568373 Z" fill="#10b981" stroke="#0f172a" stroke-width="2"/><text x="287.0597038995519" y="89.05217340243254" text-anchor="middle" font-size="11" fill="#e2e8f0">37%</text><path d="M 150 150 L 239.10390471236087 230.37719928568373 A 120 120 0 0 1 43.95197628478549 206.1588520724676 Z" fill="#3b82f6" stroke="#0f172a" stroke-width="2"/><text x="131.52671364380575" y="298.8581126146709" text-anchor="middle" font-size="11" fill="#e2e8f0">31%</text><path d="M 150 150 L 43.95197628478549 206.1588520724676 A 120 120 0 0 1 30.34142817572986 159.04578293880547 Z" fill="#8b5cf6" stroke="#0f172a" stroke-width="2"/><text x="5.892958955501825" y="191.63124693543682" text-anchor="middle" font-size="11" fill="#e2e8f0">7%</text><path d="M 150 150 L 30.34142817572986 159.04578293880547 A 120 120 0 0 1 149.99999999999997 30.0 Z" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/><text x="40.00889967586917" y="48.01001103300878" text-anchor="middle" font-size="11" fill="#e2e8f0">26%</text><rect x="10" y="270" width="12" height="12" fill="#10b981"/>
+                 <text x="28" y="280" font-size="10" fill="#cbd5e1">Premium Plan</text><rect x="110" y="270" width="12" height="12" fill="#3b82f6"/>
+                 <text x="128" y="280" font-size="10" fill="#cbd5e1">Standard Plan</text><rect x="210" y="270" width="12" height="12" fill="#8b5cf6"/>
+                 <text x="228" y="280" font-size="10" fill="#cbd5e1">Starter Plan</text><rect x="310" y="270" width="12" height="12" fill="#f59e0b"/>
+                 <text x="328" y="280" font-size="10" fill="#cbd5e1">Enterprise</text></svg>
+            </div>
+            <div class="chart-container">
+                <svg width="600" height="300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="600" height="300" fill="#1e293b"/>
+        <text x="300.0" y="25" text-anchor="middle" font-size="18" fill="#e2e8f0" font-weight="bold">Revenue by Region</text>
+        <rect x="45.83333333333334" y="60.00000000000003" width="75.0" height="199.99999999999997" fill="#10b981" rx="4"/>
+        <text x="83.33333333333334" y="285" text-anchor="middle" font-size="12" fill="#cbd5e1">North America</text>
+        <text x="83.33333333333334" y="55.00000000000003" text-anchor="middle" font-size="11" fill="#10b981">$185K</text>
+        <rect x="175.83333333333334" y="106.48648648648651" width="75.0" height="153.5135135135135" fill="#10b981" rx="4"/>
+        <text x="213.33333333333334" y="285" text-anchor="middle" font-size="12" fill="#cbd5e1">Europe</text>
+        <text x="213.33333333333334" y="101.48648648648651" text-anchor="middle" font-size="11" fill="#10b981">$142K</text>
+        <rect x="305.8333333333333" y="81.62162162162164" width="75.0" height="178.37837837837836" fill="#10b981" rx="4"/>
+        <text x="343.3333333333333" y="285" text-anchor="middle" font-size="12" fill="#cbd5e1">Asia Pacific</text>
+        <text x="343.3333333333333" y="76.62162162162164" text-anchor="middle" font-size="11" fill="#10b981">$165K</text>
+        <rect x="435.8333333333333" y="175.67567567567568" width="75.0" height="84.32432432432431" fill="#10b981" rx="4"/>
+        <text x="473.3333333333333" y="285" text-anchor="middle" font-size="12" fill="#cbd5e1">LATAM</text>
+        <text x="473.3333333333333" y="170.67567567567568" text-anchor="middle" font-size="11" fill="#10b981">$78K</text></svg>
+            </div>
+        </section>
+        
+        <section class="table-container">
+            <div class="table-title">Regional Performance</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Region</th>
+                        <th>Revenue</th>
+                        <th>Customers</th>
+                        <th>Growth</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+            <td>North America</td>
+            <td>$185,000</td>
+            <td>520</td>
+            <td class="growth">+12.5%</td>
+        </tr><tr>
+            <td>Europe</td>
+            <td>$142,000</td>
+            <td>380</td>
+            <td class="growth">+8.3%</td>
+        </tr><tr>
+            <td>Asia Pacific</td>
+            <td>$165,000</td>
+            <td>410</td>
+            <td class="growth">+18.7%</td>
+        </tr><tr>
+            <td>LATAM</td>
+            <td>$78,000</td>
+            <td>190</td>
+            <td class="growth">+5.2%</td>
+        </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section class="table-container">
+            <div class="table-title">Product Performance</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Revenue</th>
+                        <th>Units Sold</th>
+                        <th>Margin %</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+            <td>Premium Plan</td>
+            <td>$157,500</td>
+            <td>420</td>
+            <td>45%</td>
+        </tr><tr>
+            <td>Standard Plan</td>
+            <td>$131,250</td>
+            <td>875</td>
+            <td>38%</td>
+        </tr><tr>
+            <td>Starter Plan</td>
+            <td>$28,125</td>
+            <td>1,875</td>
+            <td>25%</td>
+        </tr><tr>
+            <td>Enterprise</td>
+            <td>$112,500</td>
+            <td>18</td>
+            <td>52%</td>
+        </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <footer>
+            <span class="live-indicator"></span>
+            <strong>Live</strong> | Last updated: 10:06 AM | Data refreshes every 5 minutes
+        </footer>
+    </div>
+</body>
+</html>
